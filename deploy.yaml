@@ -1,0 +1,22 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: rw-split-demo
+  labels:
+    app: rw-split-demo
+spec:
+  replicas: 1
+  selector:
+    matchLabels:
+      app: rw-split-demo
+  template:
+    metadata:
+      labels:
+        app: rw-split-demo
+    spec:
+      containers:
+      - name: rw-split-demo
+        image: i27devopsb8/rw-split-demo:one
+        imagePullPolicy: IfNotPresent
+        ports:
+        - containerPort: 8080

@@ -1,0 +1,498 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8"/>
+    <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+    <title>i27Academy | RW Split Demo</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #f0f2f5;
+            color: #051c36;
+            min-height: 100vh;
+        }
+
+        /* ── Shared container ── */
+        .container {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 0 24px;
+        }
+
+        /* ── Header ── */
+        header {
+            background: #fff;
+            border-bottom: 1px solid #e2e6ea;
+        }
+
+        .header-inner {
+            max-width: 1060px;
+            margin: 0 auto;
+            padding: 14px 24px;
+            display: flex;
+            align-items: center;
+            gap: 14px;
+        }
+
+        .logo-box {
+            width: 40px;
+            height: 40px;
+            background: #f15e22;
+            border-radius: 8px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-weight: 900;
+            font-size: 16px;
+            color: #fff;
+            flex-shrink: 0;
+        }
+
+        .brand-block { display: flex; flex-direction: column; }
+
+        .brand-name {
+            font-size: 20px;
+            font-weight: 800;
+            color: #051c36;
+            line-height: 1.1;
+        }
+
+        .brand-sub {
+            font-size: 11px;
+            color: #6b7a8d;
+            margin-top: 2px;
+        }
+
+        .header-right {
+            margin-left: auto;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+        }
+
+        .status-pill {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            padding: 5px 12px;
+            border: 1px solid #e2e6ea;
+            border-radius: 20px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #051c36;
+        }
+
+        .status-dot {
+            width: 7px; height: 7px;
+            border-radius: 50%;
+            background: #22c55e;
+            box-shadow: 0 0 5px rgba(34,197,94,0.5);
+        }
+
+        .meta-pill {
+            font-size: 12px;
+            color: #4a5a6a;
+            padding: 5px 12px;
+            border: 1px solid #e2e6ea;
+            border-radius: 20px;
+        }
+
+        .meta-pill strong { color: #051c36; margin-left: 4px; }
+
+        /* ── Page body container ── */
+        .page-body {
+            max-width: 1060px;
+            margin: 32px auto;
+            padding: 0 24px;
+            display: flex;
+            flex-direction: column;
+            gap: 20px;
+        }
+
+        /* ── Hero Banner ── */
+        .hero {
+            background: #051c36;
+            border-radius: 12px;
+            padding: 36px 40px;
+        }
+
+        .hero-eyebrow {
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 1.2px;
+            text-transform: uppercase;
+            color: #f15e22;
+            margin-bottom: 10px;
+        }
+
+        .hero h1 {
+            font-size: 24px;
+            font-weight: 800;
+            color: #fff;
+            margin-bottom: 10px;
+            line-height: 1.3;
+        }
+
+        .hero p {
+            font-size: 13.5px;
+            color: rgba(255,255,255,0.78);
+            max-width: 560px;
+            line-height: 1.7;
+        }
+
+        /* ── Stat Cards Row ── */
+        .stats-row {
+            display: grid;
+            grid-template-columns: repeat(4, 1fr);
+            gap: 16px;
+        }
+
+        .stat-card {
+            background: #fff;
+            border: 1px solid #e2e6ea;
+            border-radius: 10px;
+            padding: 20px 22px;
+        }
+
+        .stat-label {
+            font-size: 10px;
+            font-weight: 700;
+            letter-spacing: 1px;
+            text-transform: uppercase;
+            color: #5a6a7a;
+            margin-bottom: 6px;
+        }
+
+        .stat-value {
+            font-size: 22px;
+            font-weight: 800;
+            color: #051c36;
+            margin-bottom: 4px;
+        }
+
+        .stat-value.orange { color: #f15e22; }
+
+        .stat-desc {
+            font-size: 11.5px;
+            color: #6b7a8d;
+        }
+
+        /* ── Two-column cards ── */
+        .cards-row {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 16px;
+        }
+
+        .card {
+            background: #fff;
+            border: 1px solid #e2e6ea;
+            border-radius: 10px;
+            overflow: hidden;
+        }
+
+        .card-header {
+            padding: 20px 24px 16px;
+        }
+
+        .card-header h2 {
+            font-size: 15px;
+            font-weight: 700;
+            color: #051c36;
+            margin-bottom: 3px;
+        }
+
+        .card-header p {
+            font-size: 12px;
+            color: #5a6a7a;
+            line-height: 1.5;
+        }
+
+        .card-divider {
+            border: none;
+            border-top: 1px solid #e2e6ea;
+        }
+
+        .card-body { padding: 20px 24px; }
+
+        /* ── Route Badge ── */
+        .route-badge {
+            display: inline-flex;
+            align-items: center;
+            gap: 6px;
+            padding: 4px 10px;
+            border-radius: 6px;
+            font-size: 11px;
+            font-weight: 700;
+            letter-spacing: 0.4px;
+            margin-bottom: 14px;
+        }
+
+        .route-badge.write {
+            background: rgba(241,94,34,0.08);
+            color: #f15e22;
+            border: 1px solid rgba(241,94,34,0.22);
+        }
+
+        .route-badge.read {
+            background: rgba(34,197,94,0.08);
+            color: #16a34a;
+            border: 1px solid rgba(34,197,94,0.22);
+        }
+
+        .route-dot { width: 6px; height: 6px; border-radius: 50%; flex-shrink: 0; }
+        .route-dot.write { background: #f15e22; }
+        .route-dot.read  { background: #22c55e; }
+
+        /* ── Form ── */
+        .form-row { display: flex; gap: 10px; }
+
+        input[type="text"] {
+            flex: 1;
+            padding: 10px 14px;
+            border: 1px solid #dde1e7;
+            border-radius: 8px;
+            font-size: 14px;
+            color: #051c36;
+            outline: none;
+            background: #fafbfc;
+            transition: border-color 0.2s, box-shadow 0.2s;
+        }
+
+        input[type="text"]::placeholder { color: #b0bac5; }
+
+        input[type="text"]:focus {
+            border-color: #f15e22;
+            box-shadow: 0 0 0 3px rgba(241,94,34,0.1);
+            background: #fff;
+        }
+
+        button[type="submit"] {
+            padding: 10px 20px;
+            background: #f15e22;
+            color: #fff;
+            border: none;
+            border-radius: 8px;
+            font-size: 13.5px;
+            font-weight: 700;
+            cursor: pointer;
+            transition: background 0.2s, transform 0.1s;
+            white-space: nowrap;
+        }
+
+        button[type="submit"]:hover { background: #d94e18; transform: translateY(-1px); }
+        button[type="submit"]:active { transform: translateY(0); }
+
+        /* ── DB Info Row ── */
+        .db-row {
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            margin-top: 14px;
+            padding: 9px 13px;
+            background: #f8f9fb;
+            border: 1px solid #e2e6ea;
+            border-radius: 8px;
+            font-size: 12px;
+            color: #4a5a6a;
+        }
+
+        .db-row strong { color: #051c36; }
+
+        /* ── User List ── */
+        .user-list {
+            list-style: none;
+            display: flex;
+            flex-direction: column;
+            gap: 8px;
+            max-height: 280px;
+            overflow-y: auto;
+            scrollbar-width: thin;
+            scrollbar-color: #e2e6ea transparent;
+        }
+
+        .user-list li {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 9px 13px;
+            border: 1px solid #e2e6ea;
+            border-radius: 8px;
+            font-size: 13.5px;
+            color: #051c36;
+            transition: border-color 0.15s, background 0.15s;
+        }
+
+        .user-list li:hover {
+            border-color: rgba(241,94,34,0.4);
+            background: rgba(241,94,34,0.03);
+        }
+
+        .avatar {
+            width: 28px;
+            height: 28px;
+            border-radius: 6px;
+            background: #f15e22;
+            color: #fff;
+            font-size: 12px;
+            font-weight: 800;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .empty-state {
+            text-align: center;
+            padding: 32px 0;
+            color: #6b7a8d;
+            font-size: 13px;
+        }
+
+        /* ── Footer ── */
+        footer {
+            max-width: 1060px;
+            margin: 0 auto 32px;
+            padding: 0 24px;
+            text-align: center;
+            font-size: 12px;
+            color: #6b7a8d;
+        }
+
+        footer strong { color: #f15e22; }
+
+        @media (max-width: 700px) {
+            .cards-row, .stats-row { grid-template-columns: 1fr 1fr; }
+            .hero { padding: 28px 24px; }
+        }
+
+        @media (max-width: 480px) {
+            .cards-row, .stats-row { grid-template-columns: 1fr; }
+            .header-right { display: none; }
+        }
+    </style>
+</head>
+<body>
+
+<!-- Header -->
+<header>
+    <div class="header-inner">
+        <div class="logo-box">i27</div>
+        <div class="brand-block">
+            <div class="brand-name">i27Academy</div>
+            <div class="brand-sub">Kubernetes &amp; DevOps training platform</div>
+        </div>
+        <div class="header-right">
+            <div class="status-pill">
+                <div class="status-dot"></div>
+                Operational
+            </div>
+            <div class="meta-pill">Pattern <strong>RW-Split</strong></div>
+            <div class="meta-pill">Env <strong>production</strong></div>
+        </div>
+    </div>
+</header>
+
+<div class="page-body">
+
+    <!-- Hero -->
+    <div class="hero">
+        <div class="hero-eyebrow">Live Demo · MySQL Architecture</div>
+        <h1>Database Read-Write Split in Action</h1>
+        <p>See how Spring Boot intelligently routes INSERT operations to the Primary node
+           while SELECT queries fan out to Read Replicas — zero application-layer changes required.</p>
+    </div>
+
+    <!-- Stats -->
+    <div class="stats-row">
+        <div class="stat-card">
+            <div class="stat-label">Pattern</div>
+            <div class="stat-value orange">RW Split</div>
+            <div class="stat-desc">Primary + Read Replicas</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Write Node</div>
+            <div class="stat-value">Primary</div>
+            <div class="stat-desc">Handles all INSERTs</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Read Nodes</div>
+            <div class="stat-value">Replicas</div>
+            <div class="stat-desc">Scale reads horizontally</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-label">Users Stored</div>
+            <div class="stat-value orange" th:text="${users != null ? #lists.size(users) : 0}">0</div>
+            <div class="stat-desc">Across all replicas</div>
+        </div>
+    </div>
+
+    <!-- Write + Read Cards -->
+    <div class="cards-row">
+
+        <!-- Write -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Register a User</h2>
+                <p>Submitting this form fires a write operation — routed exclusively to the Primary DB instance.</p>
+            </div>
+            <hr class="card-divider"/>
+            <div class="card-body">
+                <div class="route-badge write">
+                    <div class="route-dot write"></div>
+                    WRITE → Primary
+                </div>
+                <form method="post" action="/add">
+                    <div class="form-row">
+                        <input type="text" name="name" placeholder="Full name…" required/>
+                        <button type="submit">+ Add</button>
+                    </div>
+                </form>
+                <div class="db-row">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b0bac5" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                    Target: <strong>mysql-primary : 3306</strong>
+                </div>
+            </div>
+        </div>
+
+        <!-- Read -->
+        <div class="card">
+            <div class="card-header">
+                <h2>Registered Users</h2>
+                <p>This list is populated by a SELECT query — transparently redirected to a Read Replica by Spring.</p>
+            </div>
+            <hr class="card-divider"/>
+            <div class="card-body">
+                <div class="route-badge read">
+                    <div class="route-dot read"></div>
+                    READ → Replica
+                </div>
+                <ul class="user-list">
+                    <th:block th:if="${users != null and !#lists.isEmpty(users)}">
+                        <li th:each="u : ${users}">
+                            <div class="avatar" th:text="${#strings.substring(u.name,0,1).toUpperCase()}">U</div>
+                            <span th:text="${u.name}">Username</span>
+                        </li>
+                    </th:block>
+                    <th:block th:if="${users == null or #lists.isEmpty(users)}">
+                        <div class="empty-state">No users yet — register one on the left.</div>
+                    </th:block>
+                </ul>
+                <div class="db-row" style="margin-top:14px;">
+                    <svg width="13" height="13" viewBox="0 0 24 24" fill="none" stroke="#b0bac5" stroke-width="2"><ellipse cx="12" cy="5" rx="9" ry="3"/><path d="M21 12c0 1.66-4 3-9 3s-9-1.34-9-3"/><path d="M3 5v14c0 1.66 4 3 9 3s9-1.34 9-3V5"/></svg>
+                    Target: <strong>mysql-replica : 3306</strong>
+                </div>
+            </div>
+        </div>
+
+    </div>
+
+    <!-- Footer -->
+    <footer>© 2026 <strong>i27Academy</strong> · Cloud, DevOps &amp; Kubernetes Engineering</footer>
+
+</div>
+
+</body>
+</html>
